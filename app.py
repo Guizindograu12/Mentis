@@ -6,7 +6,8 @@ from flask import (
     redirect,
     url_for,
     session,
-    Response
+    Response,
+    make_response
 )
 
 import json
@@ -204,12 +205,23 @@ def obter_perguntas_teste():
 @app.context_processor
 def dados_usuario():
 
+    tipo = session.get("tipo_conta")
+
+    if tipo == "empresa_rh":
+        pagina_inicial_url = url_for("rh_painel")
+
+    elif tipo == "funcionario":
+        pagina_inicial_url = url_for("funcionario_area")
+
+    else:
+        pagina_inicial_url = url_for("home")
+
     return {
         "usuario": session.get("usuario"),
         "usuario_id": session.get("usuario_id"),
-        "tipo_conta": session.get("tipo_conta")
+        "tipo_conta": tipo,
+        "pagina_inicial_url": pagina_inicial_url
     }
-
 
 # ==========================================
 # SESSÃO E PÁGINA INICIAL POR TIPO DE CONTA
@@ -249,18 +261,28 @@ def pagina_inicial_da_conta(tipo_conta):
 @app.route("/")
 def home():
 
-    ultimo_resultado_id = None
-
+    # Usuários logados são direcionados ao painel correspondente.
     if "usuario_id" in session:
 
-        ultimo_resultado_id = buscar_ultimo_resultado_usuario(
-            session["usuario_id"]
+        return redirect(
+            pagina_inicial_da_conta(
+                session.get("tipo_conta", "funcionario")
+            )
         )
 
-    return render_template(
-        "index.html",
-        ultimo_resultado_id=ultimo_resultado_id
+    # Visitantes podem visualizar a apresentação pública.
+    resposta = make_response(
+        render_template("index.html")
     )
+
+    # Evita que o navegador mantenha a página pública em cache.
+    resposta.headers["Cache-Control"] = (
+        "no-store, no-cache, must-revalidate, max-age=0"
+    )
+    resposta.headers["Pragma"] = "no-cache"
+    resposta.headers["Expires"] = "0"
+
+    return resposta
 
 
 # ==========================================
@@ -297,11 +319,29 @@ def iniciar_teste():
 @app.route("/login")
 def login():
 
+    # Se já estiver logado, direciona para sua área.
+    if "usuario_id" in session:
+
+        return redirect(
+            pagina_inicial_da_conta(
+                session.get("tipo_conta", "funcionario")
+            )
+        )
+
     return render_template("login.html")
 
 
 @app.route("/entrar", methods=["POST"])
 def entrar():
+
+    # Impede que uma conta já autenticada tente entrar novamente.
+    if "usuario_id" in session:
+
+        return redirect(
+            pagina_inicial_da_conta(
+                session.get("tipo_conta", "funcionario")
+            )
+        )
 
     email = request.form.get(
         "email",
@@ -324,17 +364,17 @@ def entrar():
 
     if usuario_id is not None:
 
-        # O tipo vem do banco: a conta Empresa/RH vai para o painel
-        # de RH e a de Funcionário vai para a área do funcionário.
-
+        # Identifica o tipo de conta cadastrado no banco.
         tipo_conta = buscar_tipo_conta(usuario_id) or "funcionario"
 
+        # Cria a sessão do usuário.
         iniciar_sessao(
             usuario_id,
             email,
             tipo_conta
         )
 
+        # Redireciona para o painel correspondente.
         return redirect(
             pagina_inicial_da_conta(tipo_conta)
         )
@@ -352,7 +392,16 @@ def entrar():
 @app.route("/cadastro", methods=["POST"])
 def cadastro():
 
-    # Qual aba foi usada: "funcionario" ou "empresa_rh"
+    # Se já estiver logado, não permite criar outra conta.
+    if "usuario_id" in session:
+
+        return redirect(
+            pagina_inicial_da_conta(
+                session.get("tipo_conta", "funcionario")
+            )
+        )
+
+    # Qual aba foi usada: "funcionario" ou "empresa_rh".
     tipo_conta = request.form.get(
         "tipo_conta",
         "funcionario"
@@ -364,8 +413,8 @@ def cadastro():
 
     def resposta_erro(mensagem):
 
-        # Devolve a página com a mensagem, na mesma aba,
-        # e com os campos preenchidos (menos as senhas).
+        # Devolve a página com a mensagem na mesma aba,
+        # preservando os campos preenchidos, exceto as senhas.
 
         return render_template(
             "login.html",
@@ -389,14 +438,6 @@ def cadastro():
 
     # ------------------------------------------
     # 2. FORMULÁRIO ENVIADO DUAS VEZES
-    #
-    # Se o e-mail já existe e a senha digitada é a mesma da
-    # conta, a conta acabou de ser criada por um envio anterior
-    # deste mesmo formulário (clique duplo, conexão lenta etc.).
-    # Nesse caso, a pessoa simplesmente entra na conta.
-    #
-    # Se a senha for diferente, segue o fluxo normal e
-    # mostra "Este e-mail já está cadastrado."
     # ------------------------------------------
 
     usuario_existente_id = validar_usuario(
@@ -423,7 +464,6 @@ def cadastro():
 
     # ------------------------------------------
     # 3. SALVAR NO BANCO
-    # (o funcionário é ligado à empresa dele aqui dentro)
     # ------------------------------------------
 
     sucesso, erro = cadastrar_usuario(**dados)
@@ -456,7 +496,6 @@ def cadastro():
     return redirect(
         pagina_inicial_da_conta(tipo_conta)
     )
-
 
 # ==========================================
 # TESTE (somente Funcionário)

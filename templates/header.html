@@ -1,8 +1,9 @@
+
 <header class="header">
 
     <!-- LOGO -->
     <div class="logo">
-        <a href="{{ url_for('home') }}">
+        <a href="{{ pagina_inicial_url }}" aria-label="Página inicial Mentis">
             <img
                 src="{{ url_for('static', filename='imagens/logo.png') }}"
                 alt="Logo Mentis">
@@ -31,7 +32,7 @@
     <nav class="menu" id="menu-principal" aria-label="Menu principal">
 
         <div class="sidebar-top">
-            <span>Menu</span>
+            <span>{% if usuario %}Minha conta{% else %}Menu{% endif %}</span>
 
             <button
                 type="button"
@@ -42,22 +43,19 @@
             </button>
         </div>
 
-        <!-- NAVEGAÇÃO -->
+        <!-- NAVEGAÇÃO PÚBLICA -->
+        {% if not usuario %}
+
         <div class="menu-navegacao">
-
-            <span class="menu-subtitulo">NAVEGAÇÃO</span>
-
             <a href="{{ url_for('home') }}#hero">Home</a>
             <a href="{{ url_for('home') }}#sobre">Sobre nós</a>
             <a href="{{ url_for('home') }}#demo">Demo</a>
             <a href="{{ url_for('home') }}#faq">FAQ</a>
             <a href="{{ url_for('home') }}#time">Nosso time</a>
-
-            {% if not usuario %}
-                <a href="{{ url_for('login') }}">Login</a>
-            {% endif %}
-
+            <a href="{{ url_for('login') }}">Login</a>
         </div>
+
+        {% endif %}
 
         <!-- CONTA MOBILE -->
         {% if usuario %}
