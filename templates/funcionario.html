@@ -1,8 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Minha área - Mentis</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/header.css') }}">
@@ -23,107 +26,154 @@
 
     <main class="func">
 
-        <div class="func-topo">
-            <div class="func-etiqueta">MINHA ÁREA</div>
+        <!-- =====================================
+             BOAS-VINDAS
+        ====================================== -->
 
-            <h1>
-                {% if area.nome %}
-                    Olá, {{ area.nome }}
-                {% else %}
-                    Sua área na Mentis
-                {% endif %}
-            </h1>
+        <section class="func-hero">
 
-            <p>
-                Veja a empresa à qual você está vinculado e acompanhe
-                o seu teste de bem-estar.
-            </p>
-        </div>
+            <div class="func-hero-conteudo">
 
-        <div class="func-grade">
+                <span class="func-etiqueta">
+                    SUA JORNADA NA MENTIS
+                </span>
 
-            <!-- ========== EMPRESA ========== -->
-            <section class="func-card" aria-labelledby="titulo-empresa">
+                <h1>
+                    {% if area.nome %}
+                        Olá, {{ area.nome }}!
+                    {% else %}
+                        Bem-vindo à Mentis!
+                    {% endif %}
+                </h1>
 
-                <h2 class="func-card-titulo" id="titulo-empresa">
-                    Sua empresa
-                </h2>
+                <p>
+                    Um espaço para acompanhar seu bem-estar e refletir
+                    sobre sua experiência no ambiente de trabalho.
+                </p>
 
-                {% if area.empresa %}
+                <div class="func-hero-empresa">
 
-                    <div class="func-empresa">
+                    <span class="func-hero-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                            <path d="M8 7V4h8v3"/>
+                            <path d="M3 12h18"/>
+                        </svg>
+                    </span>
 
-                        <div class="func-avatar" aria-hidden="true">
-                            {{ area.empresa.nome[:2]|upper }}
-                        </div>
+                    <span>
+                        {% if area.empresa %}
+                            Vinculado à {{ area.empresa.nome }}
+                        {% else %}
+                            Sua área pessoal na Mentis
+                        {% endif %}
+                    </span>
 
-                        <div>
-                            <div class="func-empresa-nome">
-                                {{ area.empresa.nome }}
-                            </div>
-
-                            <div class="selo selo-ok">
-                                Você faz parte desta empresa
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <dl class="func-dados">
-
-                        <div>
-                            <dt>CNPJ</dt>
-                            <dd>{{ area.empresa.cnpj or "Não informado" }}</dd>
-                        </div>
-
-                        <div>
-                            <dt>Seu e-mail</dt>
-                            <dd>{{ area.email }}</dd>
-                        </div>
-
-                    </dl>
-
-                {% else %}
-
-                    <p class="func-aviso">
-                        Sua conta ainda não está vinculada a uma empresa
-                        cadastrada no Mentis. Você pode fazer o teste, mas
-                        nenhum RH vai receber o resultado.
-                    </p>
-
-                {% endif %}
-
-            </section>
-
-            <!-- ========== TESTE ========== -->
-            <section class="func-card" aria-labelledby="titulo-teste">
-
-                <h2 class="func-card-titulo" id="titulo-teste">
-                    Seu teste
-                </h2>
-
-                <div class="selo {{ classe_status }}">
-                    {{ area.status_rotulo }}
                 </div>
 
-                <p class="func-texto">
-                    {{ area.status_descricao }}
-                </p>
+            </div>
+
+            <div class="func-hero-decoracao" aria-hidden="true">
+                <div class="func-decoracao-circulo circulo-1"></div>
+                <div class="func-decoracao-circulo circulo-2"></div>
+                <div class="func-decoracao-circulo circulo-3"></div>
+
+                <div class="func-decoracao-simbolo">
+                    <svg viewBox="0 0 120 120" fill="none">
+                        <path
+                            d="M60 12C34 12 15 32 15 57c0 19 11 35 28 42v9h34v-9c17-7 28-23 28-42 0-25-19-45-45-45Z"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+
+                        <path
+                            d="M43 53c5-8 12-12 17-12s12 4 17 12"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"/>
+
+                        <path
+                            d="M43 68c5 5 11 8 17 8s12-3 17-8"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"/>
+
+                        <path
+                            d="M46 108h28"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTEÚDO PRINCIPAL
+        ====================================== -->
+
+        <div class="func-conteudo">
+
+            <!-- TESTE -->
+            <section class="func-card func-card-teste"
+                aria-labelledby="titulo-teste">
+
+                <div class="func-card-topo">
+
+                    <div>
+                        <span class="func-card-etiqueta">
+                            SEU ACOMPANHAMENTO
+                        </span>
+
+                        <h2 id="titulo-teste">
+                            Seu questionário
+                        </h2>
+                    </div>
+
+                    <span class="func-card-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 4h8"/>
+                            <path d="M8 2h8v4H8z"/>
+                            <rect x="4" y="4" width="16" height="18" rx="2"/>
+                            <path d="m8 12 2 2 5-5"/>
+                            <path d="M8 17h8"/>
+                        </svg>
+                    </span>
+
+                </div>
+
+                <div class="func-teste-status">
+
+                    <span class="selo {{ classe_status }}">
+                        {{ area.status_rotulo }}
+                    </span>
+
+                    <p>
+                        {{ area.status_descricao }}
+                    </p>
+
+                </div>
 
                 {% if area.ultimo %}
 
-                    <div class="func-ultimo">
+                    <div class="func-teste-info">
 
-                        <div>
-                            <small>Último teste</small>
+                        <div class="func-info-item">
+                            <span>Último teste realizado</span>
                             <strong>{{ area.ultimo.data }}</strong>
                         </div>
 
-                        <div>
-                            <small>Resultado geral</small>
+                        <div class="func-info-item">
+                            <span>Testes respondidos</span>
                             <strong>
-                                {{ area.ultimo.classificacao }}
-                                ({{ "%.0f"|format(area.ultimo.percentual) }}%)
+                                {{ area.total_testes }}
                             </strong>
                         </div>
 
@@ -131,17 +181,20 @@
 
                 {% endif %}
 
-                <div class="func-acoes">
+                <div class="func-teste-acoes">
 
                     {% if area.status == 'em_andamento' %}
 
-                        <a class="botao botao-principal"
+                        <a class="func-botao func-botao-principal"
                            href="{{ url_for('teste') }}">
-                            Continuar o teste
+
+                            Continuar questionário
+
+                            <span aria-hidden="true">→</span>
                         </a>
 
                         {% if area.ultimo %}
-                            <a class="botao botao-secundario"
+                            <a class="func-botao func-botao-secundario"
                                href="{{ url_for('resultado', teste_id=area.ultimo.teste_id) }}">
                                 Ver último resultado
                             </a>
@@ -149,85 +202,257 @@
 
                     {% elif area.ultimo %}
 
-                        <a class="botao botao-principal"
-                           href="{{ url_for('resultado', teste_id=area.ultimo.teste_id) }}">
-                            Ver meu último resultado
+                        <a class="func-botao func-botao-principal"
+                           href="{{ url_for('iniciar_teste') }}">
+
+                            Fazer novo questionário
+
+                            <span aria-hidden="true">→</span>
                         </a>
 
-                        <a class="botao botao-secundario"
-                           href="{{ url_for('iniciar_teste') }}">
-                            Fazer um novo teste
+                        <a class="func-botao func-botao-secundario"
+                           href="{{ url_for('resultado', teste_id=area.ultimo.teste_id) }}">
+                            Ver último resultado
                         </a>
 
                     {% else %}
 
-                        <a class="botao botao-principal"
+                        <a class="func-botao func-botao-principal"
                            href="{{ url_for('iniciar_teste') }}">
-                            Iniciar o teste
+
+                            Iniciar questionário
+
+                            <span aria-hidden="true">→</span>
                         </a>
 
                     {% endif %}
 
                 </div>
 
-                <p class="func-nota">
-                    Questionário de bem-estar emocional. Você responde
-                    cada pergunta em uma escala de 1 a 7.
-                </p>
+                <div class="func-teste-rodape">
+
+                    <span aria-hidden="true">ⓘ</span>
+
+                    <p>
+                        Questionário de bem-estar emocional com respostas
+                        em uma escala de 1 a 7.
+                    </p>
+
+                </div>
 
             </section>
 
-            <!-- ========== PASSOS ========== -->
-            <section class="func-card func-card-largo" aria-labelledby="titulo-passos">
 
-                <h2 class="func-card-titulo" id="titulo-passos">
-                    Como funciona
+            <!-- ACESSO AO PERFIL -->
+            <section class="func-card func-card-perfil"
+                aria-labelledby="titulo-perfil">
+
+                <div class="func-card-icone perfil-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+                    </svg>
+                </div>
+
+                <span class="func-card-etiqueta">
+                    SUA CONTA
+                </span>
+
+                <h2 id="titulo-perfil">
+                    Perfil e resultados
                 </h2>
+
+                <p>
+                    Acesse suas informações pessoais, acompanhe seus
+                    indicadores de bem-estar e consulte seu histórico
+                    de questionários.
+                </p>
+
+                <a href="{{ url_for('perfil') }}"
+                   class="func-link-card">
+
+                    Acessar meu perfil
+
+                    <span aria-hidden="true">→</span>
+
+                </a>
+
+            </section>
+
+
+            <!-- EMPRESA -->
+            <section class="func-card func-card-empresa"
+                aria-labelledby="titulo-empresa">
+
+                <div class="func-card-topo">
+
+                    <div>
+                        <span class="func-card-etiqueta">
+                            VÍNCULO PROFISSIONAL
+                        </span>
+
+                        <h2 id="titulo-empresa">
+                            Minha empresa
+                        </h2>
+                    </div>
+
+                    <span class="func-card-icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                            <path d="M8 7V4h8v3"/>
+                            <path d="M3 12h18"/>
+                            <path d="M10 12v2h4v-2"/>
+                        </svg>
+                    </span>
+
+                </div>
+
+                {% if area.empresa %}
+
+                    <div class="func-empresa-conteudo">
+
+                        <div class="func-avatar" aria-hidden="true">
+                            {{ area.empresa.nome[:2]|upper }}
+                        </div>
+
+                        <div class="func-empresa-detalhes">
+
+                            <strong>
+                                {{ area.empresa.nome }}
+                            </strong>
+
+                            <span class="selo selo-ok">
+                                Vínculo ativo
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="func-empresa-dados">
+
+                        <div>
+                            <span>CNPJ</span>
+                            <strong>
+                                {{ area.empresa.cnpj or "Não informado" }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>E-mail da conta</span>
+                            <strong>{{ area.email }}</strong>
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="func-sem-empresa">
+
+                        <span class="func-sem-empresa-icone"
+                            aria-hidden="true">!</span>
+
+                        <div>
+                            <strong>Você ainda não possui vínculo</strong>
+
+                            <p>
+                                Sua conta não está vinculada a uma empresa
+                                cadastrada na Mentis. Você pode realizar
+                                os questionários, mas os resultados não
+                                serão disponibilizados a um RH.
+                            </p>
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- COMO FUNCIONA -->
+            <section class="func-card func-card-largo"
+                aria-labelledby="titulo-passos">
+
+                <div class="func-secao-intro">
+
+                    <div>
+                        <span class="func-card-etiqueta">
+                            CONHEÇA A PLATAFORMA
+                        </span>
+
+                        <h2 id="titulo-passos">
+                            Como funciona a Mentis?
+                        </h2>
+                    </div>
+
+                    <p>
+                        Três etapas para acompanhar seu bem-estar
+                        no ambiente de trabalho.
+                    </p>
+
+                </div>
 
                 <ol class="func-passos">
 
-                    <li class="passo passo-feito">
-                        <div class="passo-num" aria-hidden="true">1</div>
+                    <li class="func-passo passo-feito">
+
+                        <span class="func-passo-num">01</span>
+
                         <div>
-                            <strong>Entrar</strong>
-                            <small>
-                                {% if area.empresa %}
-                                    Você está na área da {{ area.empresa.nome }}.
-                                {% else %}
-                                    Você está na sua área.
-                                {% endif %}
-                            </small>
+                            <strong>Acesse sua conta</strong>
+
+                            <p>
+                                Entre na sua área pessoal e confira
+                                as informações da sua empresa.
+                            </p>
                         </div>
+
                     </li>
 
-                    <li class="passo {{ 'passo-feito' if area.ja_respondeu else 'passo-atual' }}"
+                    <li class="func-passo {{ 'passo-feito' if area.ja_respondeu else 'passo-atual' }}"
                         {% if not area.ja_respondeu %}aria-current="step"{% endif %}>
-                        <div class="passo-num" aria-hidden="true">2</div>
+
+                        <span class="func-passo-num">02</span>
+
                         <div>
-                            <strong>Responder o teste</strong>
-                            <small>
+                            <strong>Responda ao questionário</strong>
+
+                            <p>
                                 {% if area.ja_respondeu %}
                                     Você já respondeu {{ area.total_testes }}
-                                    {{ 'teste' if area.total_testes == 1 else 'testes' }}.
+                                    {{ 'questionário' if area.total_testes == 1 else 'questionários' }}.
                                 {% else %}
-                                    Responda às perguntas do questionário.
+                                    Responda às perguntas sobre sua experiência
+                                    e bem-estar no trabalho.
                                 {% endif %}
-                            </small>
+                            </p>
                         </div>
+
                     </li>
 
-                    <li class="passo {{ 'passo-feito' if area.enviado_ao_rh else '' }}">
-                        <div class="passo-num" aria-hidden="true">3</div>
+                    <li class="func-passo {{ 'passo-feito' if area.enviado_ao_rh else '' }}">
+
+                        <span class="func-passo-num">03</span>
+
                         <div>
-                            <strong>Enviado ao RH</strong>
-                            <small>
+                            <strong>Acompanhe seus resultados</strong>
+
+                            <p>
                                 {% if area.enviado_ao_rh %}
-                                    O resultado está disponível para o RH.
+                                    Seu resultado está disponível para o RH
+                                    da sua empresa.
                                 {% else %}
-                                    Ao concluir, o resultado vai para o RH da sua empresa.
+                                    Consulte seu histórico e, quando aplicável,
+                                    compartilhe os indicadores com o RH.
                                 {% endif %}
-                            </small>
+                            </p>
                         </div>
+
                     </li>
 
                 </ol>
@@ -236,30 +461,51 @@
 
         </div>
 
-        <!-- ========== PRIVACIDADE ========== -->
-        <section class="func-privacidade" aria-labelledby="titulo-privacidade">
 
-            <h2 id="titulo-privacidade">Quem vê o seu resultado</h2>
+        <!-- =====================================
+             PRIVACIDADE
+        ====================================== -->
 
-            <p>
-                Quando você conclui o teste, o resultado geral e o resultado
-                por categoria ficam disponíveis para o RH da sua empresa.
-                O RH não vê as suas respostas pergunta por pergunta.
-                Outros funcionários não têm acesso ao seu resultado.
-            </p>
+        <section class="func-privacidade"
+            aria-labelledby="titulo-privacidade">
 
-            <p>
-                Os resultados são indicadores de bem-estar e não substituem
-                um diagnóstico médico.
-            </p>
+            <div class="func-privacidade-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
 
-            {% if area.ja_respondeu %}
-                <a class="func-link" href="{{ url_for('perfil') }}">
-                    Ver meu histórico completo
-                </a>
-            {% endif %}
+            <div class="func-privacidade-texto">
+
+                <h2 id="titulo-privacidade">
+                    Seus dados e sua privacidade
+                </h2>
+
+                <p>
+                    Quando você conclui o questionário, o resultado geral
+                    e os resultados por categoria ficam disponíveis para
+                    o RH da sua empresa. O RH não vê suas respostas
+                    pergunta por pergunta. Outros funcionários não têm
+                    acesso aos seus resultados.
+                </p>
+
+                <p>
+                    Os indicadores apresentados pela Mentis têm finalidade
+                    informativa e não substituem um diagnóstico médico
+                    ou psicológico.
+                </p>
+
+            </div>
 
         </section>
+
+        <footer class="func-rodape">
+            <span>MENTIS</span>
+            <p>Tecnologia. Bem-Estar. Futuro.</p>
+        </footer>
 
     </main>
 
