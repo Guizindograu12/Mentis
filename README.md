@@ -1002,10 +1002,9 @@ A utilização de IA não substitui a revisão e validação da equipe. O códig
 | Integrante | Responsabilidades            | Atividades registradas | Entregas    | Evidências    |
 | ---------- | ---------------------------- | ---------------------- | ----------- | ------------- |
 | Guilherme  | Desenvolvimento e integração | A confirmar            | A confirmar | GitHub/Trello |
-| Luísa      | Desenvolvimento              | A confirmar            | A confirmar | GitHub/Trello |
-| Daniel     | Desenvolvimento              | A confirmar            | A confirmar | GitHub/Trello |
-| Evelyn     | Desenvolvimento              | A confirmar            | A confirmar | GitHub/Trello |
-| Yago       | Desenvolvimento              | A confirmar            | A confirmar | GitHub/Trello |
+| Luísa      | Desenvolvimento da interface            | A confirmar            | A confirmar | GitHub/Trello |
+| Isabela    | Documentação             | A confirmar            | A confirmar | GitHub |
+| Yago       | Documentação           | A confirmar            | A confirmar | GitHub/Trello |
 
 > A distribuição individual deve ser confirmada através dos registros reais do GitHub e Trello.
 
