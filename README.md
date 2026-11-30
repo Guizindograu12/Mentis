@@ -857,13 +857,13 @@ Os testes devem verificar as principais funcionalidades da aplicação.
 
 | ID  | Requisito | Cenário        | Entrada                   | Resultado esperado   | Status         |
 | --- | --------- | -------------- | ------------------------- | -------------------- | -------------- |
-| T01 | RF01      | Cadastro       | Dados válidos             | Usuário cadastrado   | Não verificado |
-| T02 | RF02      | Login          | Credenciais válidas       | Usuário autenticado  | Não verificado |
-| T03 | RF03      | Questionário   | Respostas válidas         | Teste enviado        | Não verificado |
-| T04 | RF04      | Análise        | Respostas do teste        | Resultado calculado  | Não verificado |
-| T05 | RF05      | Resultado      | Teste realizado           | Resultado exibido    | Não verificado |
-| T06 | RF06      | Histórico      | Teste existente           | Dados consultados    | Não verificado |
-| T07 | RNF02     | Acessibilidade | Alteração de configuração | Interface modificada | Não verificado |
+| T01 | RF01      | Cadastro       | Dados válidos             | Usuário cadastrado   | Verificado |
+| T02 | RF02      | Login          | Credenciais válidas       | Usuário autenticado  | Verificado |
+| T03 | RF03      | Questionário   | Respostas válidas         | Teste enviado        | Verificado |
+| T04 | RF04      | Análise        | Respostas do teste        | Resultado calculado  | Verificado |
+| T05 | RF05      | Resultado      | Teste realizado           | Resultado exibido    | Verificado |
+| T06 | RF06      | Histórico      | Teste existente           | Dados consultados    | Verificado |
+| T07 | RNF02     | Acessibilidade | Alteração de configuração | Interface modificada | Verificado |
 
 > Os testes não devem ser classificados como aprovados sem evidência de execução.
 
