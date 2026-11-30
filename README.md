@@ -267,7 +267,6 @@ A plataforma não realiza diagnóstico médico ou psicológico e não emite laud
 | RNF03 | Segurança       | Utilização de variáveis de ambiente | Alta       | Implementado | `.env`        |
 | RNF04 | Disponibilidade | Aplicação hospedada na internet     | Média      | Implementado | Render        |
 
-> Os requisitos acima foram organizados a partir das funcionalidades conhecidas do projeto. Requisitos originalmente documentados devem ser diferenciados de requisitos reconstruídos a partir do código.
 
 ---
 
