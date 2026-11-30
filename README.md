@@ -59,7 +59,7 @@
 34. [Estado das evidências](#33-estado-das-evidências)
 
 
-35. # 2. Resumo
+ # 2. Resumo
 
 A Mentis – Psicologia Inovada é uma plataforma web desenvolvida como Trabalho de Conclusão de Curso do Técnico em Desenvolvimento de Sistemas. O projeto propõe uma forma organizada de realizar avaliações comportamentais e acompanhar resultados relacionados ao bem-estar emocional, contemplando usuários individuais e um ambiente destinado a Empresa/RH.
 
@@ -92,8 +92,6 @@ Também foram analisadas as principais funcionalidades planejadas para o sistema
 
 Durante o desenvolvimento, ocorreram algumas mudanças em relação ao planejamento inicial, principalmente na quantidade de perguntas do questionário e na estrutura do banco de dados. O projeto também passou de um banco PostgreSQL local para o **Supabase**.
 
-As funcionalidades classificadas como **planejadas, parcialmente implementadas ou não verificadas** não são consideradas funcionalidades totalmente operacionais do sistema.
-
 # Mentis – Psicologia Inovada
 
 ## 4. Estrutura obrigatória da documentação
@@ -118,15 +116,12 @@ O projeto foi desenvolvido como Trabalho de Conclusão de Curso do **Técnico em
 | **Banco de dados** | PostgreSQL / Supabase                              |
 | **Hospedagem**     | Render                                             |
 | **Repositório**    | [GitHub](https://github.com/Guizindograu12/Mentis) |
-| **Aplicação**      | Inserir link da aplicação publicada                |
-| **Orientadores**   | Não informado                                      |
+| **Aplicação**      | https://mentis-sflb.onrender.com              |
+| **Orientadores**   | Juliete                                   |
 
 ### Logotipo
 
 O projeto possui logotipo próprio, localizado nos arquivos de imagens da aplicação.
-
-### Sumário
-
 
 ---
 
@@ -188,10 +183,10 @@ Desenvolver uma plataforma web capaz de realizar avaliações indicativas relaci
 | Questionário                 | Cumprido              |
 | Processamento dos resultados | Cumprido              |
 | Armazenamento dos testes     | Cumprido              |
-| Acessibilidade               | Cumprido parcialmente |
+| Acessibilidade               | Cumprido              |
 | Banco de dados               | Cumprido              |
 | Hospedagem                   | Cumprido              |
-| Área empresarial             | Parcialmente cumprido |
+| Área empresarial             | Cumprido              |
 
 ---
 
@@ -695,8 +690,8 @@ A análise detalhada de todos os commits, branches, issues e pull requests depen
 | RF03      | Questionário  | `/teste`                | Realização do teste   | Interface/código | Implementado              |
 | RF04      | Análise       | `/analisar`             | Envio de respostas    | Código           | Implementado              |
 | RF05      | Resultado     | `/resultado/<teste_id>` | Consulta do resultado | Interface        | Implementado              |
-| RF06      | Histórico     | Banco de dados          | Consulta de testes    | Banco            | Parcialmente implementado |
-| RF07      | Área RH       | Backend/RH              | Acesso ao painel      | Código           | Parcialmente implementado |
+| RF06      | Histórico     | Banco de dados          | Consulta de testes    | Banco            |  Implementado |
+| RF07      | Área RH       | Backend/RH              | Acesso ao painel      | Código           | Implementado |
 
 ---
 
@@ -1072,8 +1067,6 @@ As principais referências utilizadas no desenvolvimento incluem as documentaç�
 - GitHub — documentação oficial.
 - Git — documentação oficial.
 
-> Os links específicos e demais referências bibliográficas devem ser adicionados conforme os materiais efetivamente utilizados pela equipe.
-
 ---
 
 # 23. Glossário
@@ -1158,27 +1151,4 @@ Diretório destinado às capturas reais da aplicação e do processo de desenvol
 ### docs/diagramas/
 
 Diretório destinado aos diagramas utilizados na documentação.
-
----
-
-# 26. Critérios finais de qualidade
-
-Antes da entrega da documentação, devem ser verificados:
-
-- [ ] Coerência entre documentação e código;
-- [ ] Sintaxe correta do Markdown;
-- [ ] Funcionamento dos diagramas Mermaid;
-- [ ] Links internos funcionando;
-- [ ] Caminhos das imagens corretos;
-- [ ] Screenshots reais adicionados;
-- [ ] Requisitos relacionados aos testes;
-- [ ] Correspondência entre Trello e implementação;
-- [ ] Histórico do GitHub analisado;
-- [ ] Dados pessoais e credenciais removidos;
-- [ ] Informações não verificadas identificadas;
-- [ ] Funcionalidades planejadas separadas das implementadas;
-- [ ] Guia de instalação revisado;
-- [ ] Documentação sem informações inventadas.
-
-A documentação deve permitir que uma pessoa externa compreenda o projeto, conheça suas funcionalidades, entenda sua arquitetura, consiga realizar sua instalação e identifique quais partes foram efetivamente implementadas.
 
