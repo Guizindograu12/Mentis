@@ -630,8 +630,7 @@ A equipe é composta por:
 
 - Guilherme;
 - Luísa;
-- Daniel;
-- Evelyn;
+- Isabela;
 - Yago.
 
 A distribuição detalhada das responsabilidades deve ser baseada nos registros do Trello e GitHub.
