@@ -602,10 +602,10 @@ A estrutura detalhada das listas, etiquetas e critérios de movimentação deve 
 | Tarefa          | Descrição                       | Responsável | Prazo | Situação     |
 | --------------- | ------------------------------- | ----------- | ----- | ------------ |
 | Desenvolvimento | Implementação da aplicação      | Equipe      | —     | Concluído    |
-| Banco de dados  | Desenvolvimento da persistência | Equipe      | —     | Concluído    |
-| Interface       | Desenvolvimento das telas       | Equipe      | —     | Concluído    |
-| Documentação    | Produção da documentação        | Equipe      | —     | Em andamento |
-| Hospedagem      | Publicação da aplicação         | Equipe      | —     | Concluído    |
+| Banco de dados  | Desenvolvimento da persistência | Guilherme      | —     | Concluído    |
+| Interface       | Desenvolvimento das telas       | Luisa    | —     | Concluído    |
+| Documentação    | Produção da documentação        | Isabela e Yago    | —     |Concluído|
+| Hospedagem      | Publicação da aplicação         | Guilherme      | —     | Concluído    |
 
 > Os responsáveis e prazos individuais devem ser confirmados no histórico real do Trello.
 
