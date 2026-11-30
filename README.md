@@ -317,38 +317,184 @@ O diagrama representa o fluxo principal conhecido da aplicação e não substitu
 
 ## 4.10. Arquitetura de software
 
-A aplicação utiliza uma arquitetura web composta principalmente por frontend, backend e banco de dados.
+# Estrutura do Banco de Dados
+
+## Diagrama Entidade-Relacionamento (ERD)
 
 ```mermaid
-flowchart LR
-    U[Usuário] --> F[Frontend]
-    F --> B[Backend Flask]
-    B --> DB[(PostgreSQL)]
-    DB --> S[Supabase]
-    B --> H[Render]
+erDiagram
+    usuarios ||--o{ usuarios : "empresa_id"
+    usuarios ||--o{ testes : "usuario_id"
+    usuarios ||--o{ emotional_checkins : "usuario_id"
+    testes ||--o{ respostas : "teste_id"
+    testes ||--o{ resultados : "teste_id"
+    perguntas ||--o{ respostas : "pergunta_id"
+    resultados ||--o{ resultado_categorias : "resultado_id"
+    resultados ||--o{ resultado_analises_ia : "resultado_id"
+
+    usuarios {
+        int4 id PK
+        varchar email
+        varchar senha
+        varchar tipo_conta
+        varchar nome "nullable"
+        varchar sobrenome "nullable"
+        varchar empresa "nullable"
+        date data_nascimento "nullable"
+        varchar cnpj "nullable"
+        varchar whatsapp "nullable"
+        varchar empresa_chave "nullable"
+        int4 empresa_id FK "nullable"
+    }
+
+    emotional_checkins {
+        int4 id PK
+        int4 usuario_id FK
+        int4 humor
+        timestamptz data_registro
+    }
+
+    testes {
+        int4 id PK
+        int4 usuario_id FK
+        timestamptz data_teste
+    }
+
+    perguntas {
+        int4 id PK
+        text texto
+        varchar categoria
+        int4 ordem
+        json sub_concorda "nullable"
+        json sub_discorda "nullable"
+        numeric peso
+        bool invertida
+    }
+
+    respostas {
+        int4 id PK
+        int4 teste_id FK
+        int4 pergunta_id FK
+        int4 resposta
+    }
+
+    resultados {
+        int4 id PK
+        int4 teste_id FK
+        numeric percentual_geral
+        varchar classificacao_geral
+        timestamptz data_geracao
+    }
+
+    resultado_categorias {
+        int4 id PK
+        int4 resultado_id FK
+        varchar categoria
+        numeric percentual
+        varchar classificacao
+    }
+
+    resultado_analises_ia {
+        int4 id PK
+        int4 resultado_id FK
+        text texto "nullable"
+        varchar status
+        text erro "nullable"
+        timestamptz atualizado_em
+    }
 ```
 
-### Frontend
-
-Utiliza HTML, CSS e JavaScript para construção da interface.
-
-### Backend
-
-Utiliza Python e Flask para processamento das requisições, autenticação, questionários e resultados.
-
-### Persistência
-
-Utiliza PostgreSQL através do Supabase.
-
-### Hospedagem
-
-A aplicação é disponibilizada através do Render.
-
-### Fluxo de dados
-
-O usuário interage com o frontend, que envia as informações para o backend. O backend processa os dados e realiza operações no banco de dados quando necessário.
-
 ---
+
+## Dicionário de Dados
+
+### `usuarios`
+
+| Coluna | Tipo | Chave | Obrigatório | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `int4` | PK | Sim | Identificador único do usuário |
+| `email` | `varchar` | - | Sim | E-mail de acesso |
+| `senha` | `varchar` | - | Sim | Senha criptografada |
+| `tipo_conta` | `varchar` | - | Sim | Perfil ou nível de acesso |
+| `nome` | `varchar` | - | Não | Primeiro nome |
+| `sobrenome` | `varchar` | - | Não | Sobrenome |
+| `empresa` | `varchar` | - | Não | Nome da empresa vinculada |
+| `data_nascimento` | `date` | - | Não | Data de nascimento |
+| `cnpj` | `varchar` | - | Não | CNPJ da empresa |
+| `whatsapp` | `varchar` | - | Não | Número de contato |
+| `empresa_chave` | `varchar` | - | Não | Chave/código da empresa |
+| `empresa_id` | `int4` | FK | Não | Autorreferência para `usuarios(id)` |
+
+### `emotional_checkins`
+
+| Coluna | Tipo | Chave | Obrigatório | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `int4` | PK | Sim | Identificador do registro |
+| `usuario_id` | `int4` | FK | Sim | Referência para `usuarios(id)` |
+| `humor` | `int4` | - | Sim | Escala numérica de humor |
+| `data_registro` | `timestamptz` | - | Sim | Data e hora do check-in |
+
+### `testes`
+
+| Coluna | Tipo | Chave | Obrigatório | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `int4` | PK | Sim | Identificador da execução do teste |
+| `usuario_id` | `int4` | FK | Sim | Referência para `usuarios(id)` |
+| `data_teste` | `timestamptz` | - | Sim | Data e hora de realização |
+
+### `perguntas`
+
+| Coluna | Tipo | Chave | Obrigatório | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `int4` | PK | Sim | Identificador da pergunta |
+| `texto` | `text` | - | Sim | Enunciado da questão |
+| `categoria` | `varchar` | - | Sim | Categoria avaliada |
+| `ordem` | `int4` | - | Sim | Ordem de exibição |
+| `sub_concorda` | `json` | - | Não | Metadados/subitens ao concordar |
+| `sub_discorda` | `json` | - | Não | Metadados/subitens ao discordar |
+| `peso` | `numeric` | - | Sim | Peso da questão no cálculo |
+| `invertida` | `bool` | - | Sim | Indica se a pontuação é invertida |
+
+### `respostas`
+
+| Coluna | Tipo | Chave | Obrigatório | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `int4` | PK | Sim | Identificador da resposta |
+| `teste_id` | `int4` | FK | Sim | Referência para `testes(id)` |
+| `pergunta_id` | `int4` | FK | Sim | Referência para `perguntas(id)` |
+| `resposta` | `int4` | - | Sim | Valor selecionado pelo usuário |
+
+### `resultados`
+
+| Coluna | Tipo | Chave | Obrigatório | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `int4` | PK | Sim | Identificador do resultado consolidado |
+| `teste_id` | `int4` | FK | Sim | Referência para `testes(id)` |
+| `percentual_geral` | `numeric` | - | Sim | Pontuação percentual total |
+| `classificacao_geral` | `varchar` | - | Sim | Faixa/rótulo da classificação geral |
+| `data_geracao` | `timestamptz` | - | Sim | Data e hora de geração |
+
+### `resultado_categorias`
+
+| Coluna | Tipo | Chave | Obrigatório | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `int4` | PK | Sim | Identificador do resultado por categoria |
+| `resultado_id` | `int4` | FK | Sim | Referência para `resultados(id)` |
+| `categoria` | `varchar` | - | Sim | Nome da categoria |
+| `percentual` | `numeric` | - | Sim | Pontuação percentual na categoria |
+| `classificacao` | `varchar` | - | Sim | Faixa/rótulo na categoria |
+
+### `resultado_analises_ia`
+
+| Coluna | Tipo | Chave | Obrigatório | Descrição |
+| :--- | :--- | :---: | :---: | :--- |
+| `id` | `int4` | PK | Sim | Identificador da análise gerada |
+| `resultado_id` | `int4` | FK | Sim | Referência para `resultados(id)` |
+| `texto` | `text` | - | Não | Conteúdo gerado pela IA |
+| `status` | `varchar` | - | Sim | Estado do processamento (ex: pendente, concluído) |
+| `erro` | `text` | - | Não | Mensagem de erro, caso falhe |
+| `atualizado_em` | `timestamptz` | - | Sim | Última atualização do status |
+
 
 ## 4.11. Tecnologias utilizadas
 
