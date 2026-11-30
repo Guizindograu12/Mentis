@@ -27,7 +27,7 @@
 2. [Resumo](#2-resumo)
 3. [Introdução](#3-introdução)
 4. [Justificativa](#4-justificativa)
-5. Gestão do Projeto — Trello](#5-gestão-do-projeto--trello)
+5. [Gestão do Projeto — Trello](#5-gestão-do-projeto--trello)
 6. [Objetivos](#5-objetivos)
 7. [Escopo](#6-escopo)
 8. [Requisitos](#7-requisitos)
