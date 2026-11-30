@@ -416,14 +416,14 @@ erDiagram
 | `email` | `varchar` | - | Sim | E-mail de acesso |
 | `senha` | `varchar` | - | Sim | Senha criptografada |
 | `tipo_conta` | `varchar` | - | Sim | Perfil ou nível de acesso |
-| `nome` | `varchar` | - | Não | Primeiro nome |
-| `sobrenome` | `varchar` | - | Não | Sobrenome |
-| `empresa` | `varchar` | - | Não | Nome da empresa vinculada |
-| `data_nascimento` | `date` | - | Não | Data de nascimento |
-| `cnpj` | `varchar` | - | Não | CNPJ da empresa |
+| `nome` | `varchar` | - | Sim | Primeiro nome |
+| `sobrenome` | `varchar` | - | Sim | Sobrenome |
+| `empresa` | `varchar` | - | Sim | Nome da empresa vinculada |
+| `data_nascimento` | `date` | - | Sim | Data de nascimento |
+| `cnpj` | `varchar` | - | Sim | CNPJ da empresa |
 | `whatsapp` | `varchar` | - | Não | Número de contato |
-| `empresa_chave` | `varchar` | - | Não | Chave/código da empresa |
-| `empresa_id` | `int4` | FK | Não | Autorreferência para `usuarios(id)` |
+| `empresa_chave` | `varchar` | - | Sim | Chave/código da empresa |
+| `empresa_id` | `int4` | FK | Sim | Autorreferência para `usuarios(id)` |
 
 ### `emotional_checkins`
 
