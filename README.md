@@ -15,7 +15,7 @@
 | Integrantes identificados no projeto | Guilherme Barbosa, Isabela Lima, Luisa Feher e Yago Santos |
 | Orientadores identificados | Prof. Josef e Prof.ª Juliette |
 | Repositório | `Guizindograu12/Mentis` |
-| Aplicação publicada | Não verificada nesta documentação |
+| Aplicação publicada | https://mentis-sflb.onrender.com/#time |
 | Banco | PostgreSQL, com ambiente informado pela equipe em Supabase |
 | Backend | Python + Flask |
 | Frontend | HTML + CSS + JavaScript |
