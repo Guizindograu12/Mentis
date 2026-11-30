@@ -1182,4 +1182,3 @@ Antes da entrega da documentação, devem ser verificados:
 
 A documentação deve permitir que uma pessoa externa compreenda o projeto, conheça suas funcionalidades, entenda sua arquitetura, consiga realizar sua instalação e identifique quais partes foram efetivamente implementadas.
 
-> **A qualidade da apresentação não deve mascarar a ausência de implementação, planejamento, testes ou evidências.**
