@@ -865,7 +865,6 @@ Os testes devem verificar as principais funcionalidades da aplicação.
 | T06 | RF06      | Histórico      | Teste existente           | Dados consultados    | Verificado |
 | T07 | RNF02     | Acessibilidade | Alteração de configuração | Interface modificada | Verificado |
 
-> Os testes não devem ser classificados como aprovados sem evidência de execução.
 
 ---
 
