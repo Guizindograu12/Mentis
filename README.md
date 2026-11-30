@@ -111,7 +111,7 @@ O projeto foi desenvolvido como Trabalho de Conclusão de Curso do **Técnico em
 | **Curso**          | Técnico em Desenvolvimento de Sistemas             |
 | **Turma**          | 3DT                                                |
 | **Ano**            | 2026                                               |
-| **Integrantes**    | Guilherme, Luísa, Daniel, Evelyn e Yago            |
+| **Integrantes**    | Guilherme, Luísa, isabela, Yago |
 | **Versão**         | Mentis 3.0                                         |
 | **Banco de dados** | PostgreSQL / Supabase                              |
 | **Hospedagem**     | Render                                             |
