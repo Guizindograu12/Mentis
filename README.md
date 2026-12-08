@@ -975,22 +975,39 @@ Essas alterações fazem parte da evolução do projeto.
 
 ---
 
-# 17. Utilização de inteligência artificial
+# 17. Integração de inteligência artificial
+    
+# 17.1. Objetivo da integração
+A Mentis utiliza inteligência artificial como recurso complementar à análise dos resultados obtidos por meio do questionário comportamental.
+A integração foi desenvolvida utilizando a API da Groq, responsável por disponibilizar modelos de linguagem que processam as informações enviadas pela aplicação e retornam uma análise textual.
+O objetivo dessa funcionalidade é complementar os resultados quantitativos apresentados pela plataforma, oferecendo uma interpretação textual organizada sobre os aspectos avaliados.
+A análise gerada possui caráter informativo e não representa diagnóstico médico ou psicológico.
 
-Ferramentas de inteligência artificial foram utilizadas como apoio durante o desenvolvimento e elaboração da documentação.
+# 17.2. Preparação dos dados
+Após a conclusão do questionário, as respostas fornecidas pelo usuário são processadas pelo backend da aplicação.
+Durante essa etapa, o sistema organiza as informações necessárias para a análise, considerando os valores originalmente selecionados e os valores interpretados conforme as regras de pontuação.
+As perguntas possuem pesos específicos, e aquelas identificadas como invertidas recebem tratamento próprio para que sua interpretação corresponda ao sentido estabelecido no questionário.
+Essas informações são organizadas e utilizadas como contexto para a geração da análise textual.
 
-A utilização ocorreu principalmente para:
+# 17.3. Comunicação com a API Groq
+A comunicação com o serviço de inteligência artificial é realizada pelo backend, utilizando a biblioteca oficial groq para Python.
+A aplicação envia as informações preparadas à API, que processa a solicitação por meio de um modelo de linguagem e retorna um conteúdo textual.
+A chave de autenticação da API é armazenada em uma variável de ambiente, evitando sua exposição diretamente no código-fonte.
 
-- Auxílio na resolução de erros;
-- Explicação de conceitos;
-- Apoio na programação;
-- Sugestões de organização;
-- Apoio na documentação;
-- Revisão e melhoria de textos.
+# 17.4. Armazenamento e recuperação da análise
+Após o processamento, o texto gerado é armazenado no banco de dados PostgreSQL, na tabela resultado_analises_ia.
+Essa tabela mantém informações relacionadas ao resultado, ao conteúdo da análise, ao estado do processamento, a possíveis erros e à data de atualização.
+A persistência permite que a aplicação recupere uma análise já produzida quando o usuário acessa novamente seu relatório, evitando a necessidade de solicitar uma nova geração à API a cada visualização.
 
-A utilização de IA não substitui a revisão e validação da equipe. O código e as funcionalidades devem ser testados pelos integrantes antes de serem considerados implementados.
+# 17.5. Tratamento de falhas
+A integração considera a possibilidade de falhas na comunicação com o serviço externo, como indisponibilidade da API ou problemas de autenticação.
+Nessas situações, a aplicação possui um mecanismo de tratamento para evitar que a indisponibilidade do serviço externo impeça a apresentação do relatório principal.
+Quando não é possível obter uma análise gerada pela IA, o sistema pode utilizar um texto alternativo de caráter informativo.
 
----
+# 17.6. Limitações da integração
+A análise textual depende da disponibilidade do serviço externo e das respostas fornecidas pelo modelo de linguagem.
+Por esse motivo, o conteúdo gerado é tratado como informação complementar, não devendo ser considerado uma avaliação clínica, diagnóstico ou substituto de acompanhamento profissional.
+
 
 # 18. Participação individual
 
