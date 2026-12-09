@@ -241,9 +241,9 @@ A plataforma não realiza diagnóstico médico ou psicológico e não emite laud
 | RF03 | Questionário   | Permitir realização do teste                   | Alta       | Implementado              | `/teste`                |
 | RF04 | Análise        | Processar respostas                            | Alta       | Implementado              | `/analisar`             |
 | RF05 | Resultado      | Exibir resultado                               | Alta       | Implementado              | `/resultado/<teste_id>` |
-| RF06 | Histórico      | Armazenar testes realizados                    | Média      | Parcialmente implementado | Banco                   |
-| RF07 | Área RH        | Permitir acompanhamento empresarial            | Média      | Parcialmente implementado | Código                  |
-| RF08 | Acessibilidade | Disponibilizar configurações de acessibilidade | Média      | Implementado              | Interface               |
+| RF06 | Histórico      | Armazenar testes realizados                    | Alta       | Implementado              | Banco                   |
+| RF07 | Área RH        | Permitir acompanhamento empresarial            | Alta       | Implementado              | Código                  |
+| RF08 | Acessibilidade | Disponibilizar configurações de acessibilidade | Alta       | Implementado              | Interface               |
 
 ### Requisitos não funcionais
 
