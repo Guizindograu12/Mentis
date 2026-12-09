@@ -79,8 +79,8 @@ Também foram analisadas as principais funcionalidades planejadas para o sistema
 | Configurações de acessibilidade | Implementado |
 | Banco de dados PostgreSQL/Supabase | Implementado |
 | Hospedagem no Render | Implementado |
-| Sistema de pontuação com pesos | Planejado |
-| Check-in de humor | Não verificado |
+| Sistema de pontuação com pesos | Implementado |
+| Check-in de humor | Implementado |
 
 Durante o desenvolvimento, ocorreram algumas mudanças em relação ao planejamento inicial, principalmente na quantidade de perguntas do questionário e na estrutura do banco de dados. O projeto também passou de um banco PostgreSQL local para o **Supabase**.
 
